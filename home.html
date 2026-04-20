@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#574500",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#f8faf8",
+                    "inverse-on-surface": "#eff1ef",
+                    "surface-container": "#eceeec",
+                    "on-primary-container": "#f8fff0",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e1e3e1",
+                    "secondary": "#5e53a3",
+                    "primary-container": "#1c871e",
+                    "surface": "#f8faf8",
+                    "primary-fixed-dim": "#77dd6a",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#becab7",
+                    "on-secondary-container": "#453a87",
+                    "surface-container-low": "#f2f4f2",
+                    "on-background": "#191c1b",
+                    "on-secondary-fixed": "#1a065c",
+                    "primary": "#006c0c",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3130",
+                    "surface-container-high": "#e6e9e7",
+                    "on-surface": "#191c1b",
+                    "on-secondary-fixed-variant": "#463b89",
+                    "primary-fixed": "#92fa83",
+                    "on-tertiary-container": "#4f3e00",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "background": "#f8faf8",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#77dd6a",
+                    "on-primary-fixed-variant": "#005307",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#6f7a6a",
+                    "surface-dim": "#d8dad9",
+                    "on-surface-variant": "#3f4a3b",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#735c00",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#cca830",
+                    "surface-tint": "#006e0c",
+                    "on-tertiary-fixed": "#241a00",
+                    "secondary-container": "#b4a9ff",
+                    "on-primary-fixed": "#002201",
+                    "secondary-fixed-dim": "#c8bfff",
+                    "secondary-fixed": "#e5deff",
+                    "surface-container-highest": "#e1e3e1",
+                    "tertiary-fixed": "#ffe088"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .circuit-dot {
+            position: relative;
+        }
+        .circuit-dot::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #735c00;
+            border-radius: 50%;
+            top: 2px;
+            right: -2px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm shadow-green-900/5">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-700 text-2xl">park</span>
+<span class="text-2xl font-black text-green-800 dark:text-green-400 tracking-tighter font-manrope font-bold tracking-tight">Garden Notes</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-green-700 dark:text-green-400 font-semibold border-b-2 border-green-600 font-manrope text-sm tracking-wide" href="#">The Arboretum</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-green-600 dark:hover:text-green-300 transition-colors duration-300 font-manrope text-sm tracking-wide" href="#">Tech Stack</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-green-600 dark:hover:text-green-300 transition-colors duration-300 font-manrope text-sm tracking-wide" href="#">Security</a>
+<a class="px-6 py-2 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold transition-all active:opacity-80 active:scale-95" href="#">Get Started</a>
+</div>
+</div>
+</nav>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section: Editorial & Technical -->
+<section class="relative px-8 py-20 lg:py-32 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+<div class="w-full lg:w-1/2 z-10">
+<h1 class="text-7xl md:text-8xl font-extrabold text-on-surface tracking-tighter leading-tight mb-4">
+                    GARDEN NOTES
+                </h1>
+<p class="text-2xl font-light text-secondary tracking-widest uppercase mb-12">
+                    inteligência no seu cultivo
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary text-lg font-bold shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform">
+                        Explore o Ecossistema
+                    </button>
+<button class="px-8 py-4 rounded-full bg-surface-container-highest text-on-surface-variant text-lg font-semibold flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">science</span>
+                        Protocolos
+                    </button>
+</div>
+</div>
+<div class="w-full lg:w-1/2 relative">
+<!-- Decorative Circle -->
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-primary-fixed/20 blur-[100px] rounded-full"></div>
+<div class="relative z-10 glass-card rounded-3xl p-4 border border-white/20 shadow-2xl overflow-hidden aspect-square flex items-center justify-center">
+<img alt="Garden Notes Monitoring Interface" class="w-full h-full object-contain transform scale-110" data-alt="Macbook and iPhone mockup displaying professional botanical data charts, plant health metrics, and a transparent cannabis leaf overlay with golden circuit lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6uMw9wEPme5tlnLJVctsdui6QVeAphcCyxN4YqZr1d7Vhve0ZBra8F0qCOkI4A4qBN_P1beTjAPqeilcmuGmUmwfy90DcS9bh6M_y3dR_gvNgNBjrWuM9O5GkR-tpfAAru9BNhfp6US3DFvRwS4rp52zskesceD-AY7HHqcQFBwqIV1BJD-EdcLb8jRBaTWm1i9bg74h2qNvzhFM7z8n5j17Ryg11Uz1Dq1QSpF5fGgSe9etQlTVHxb8XOttyKTX6OJI3HQzo9zW"/>
+<!-- Tech Floating Element -->
+<div class="absolute bottom-8 right-8 glass-card px-6 py-4 rounded-2xl shadow-xl border border-white/40">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary animate-pulse" style="font-variation-settings: 'FILL' 1;">shutter_speed</span>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Monitoramento Ativo</p>
+<p class="text-sm font-bold text-on-surface">Otimização em tempo real</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Digital Monitoring Grid: Asymmetric & Minimal -->
+<section class="bg-surface-container-low py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-xl">
+<h2 class="text-4xl font-bold tracking-tight mb-4">Métricas de Precisão</h2>
+<p class="text-on-surface-variant body-lg">Transformamos dados biológicos em insights acionáveis. Controle total do seu arboreto digital através de sensores de alta fidelidade.</p>
+</div>
+<span class="text-tertiary font-bold tracking-[0.2em] uppercase text-xs border-b border-tertiary/30 pb-2">Technical Dashboard 1.0</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] flex flex-col gap-8 group hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-primary text-3xl circuit-dot">vital_signs</span>
+</div>
+<span class="text-on-surface-variant font-mono text-sm opacity-50">#001</span>
+</div>
+<div>
+<p class="text-tertiary font-bold text-xs uppercase tracking-widest mb-2">Ciclo de Vida</p>
+<h3 class="text-3xl font-bold mb-4">Fase Atual</h3>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary rounded-full"></div>
+</div>
+<p class="mt-4 text-on-surface-variant text-sm font-medium">Floração: Dia 42 de 60</p>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] flex flex-col gap-8 group hover:shadow-2xl hover:shadow-secondary/5 transition-all duration-500">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-secondary text-3xl circuit-dot">thermostat</span>
+</div>
+<span class="text-on-surface-variant font-mono text-sm opacity-50">#002</span>
+</div>
+<div>
+<p class="text-tertiary font-bold text-xs uppercase tracking-widest mb-2">Atmosfera</p>
+<h3 class="text-3xl font-bold mb-4">Ambiente</h3>
+<div class="flex gap-4">
+<div class="flex-1 p-4 bg-surface-container-low rounded-xl">
+<p class="text-xs text-on-surface-variant mb-1">Temperatura</p>
+<p class="text-xl font-bold">24.5°C</p>
+</div>
+<div class="flex-1 p-4 bg-surface-container-low rounded-xl">
+<p class="text-xs text-on-surface-variant mb-1">Umidade</p>
+<p class="text-xl font-bold">55%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] flex flex-col gap-8 group hover:shadow-2xl hover:shadow-tertiary/5 transition-all duration-500">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-tertiary text-3xl circuit-dot">inventory_2</span>
+</div>
+<span class="text-on-surface-variant font-mono text-sm opacity-50">#003</span>
+</div>
+<div>
+<p class="text-tertiary font-bold text-xs uppercase tracking-widest mb-2">Suprimentos</p>
+<h3 class="text-3xl font-bold mb-4">Inventário</h3>
+<ul class="space-y-3">
+<li class="flex justify-between text-sm items-center">
+<span class="text-on-surface-variant">Nutriente A (Base)</span>
+<span class="font-bold text-primary">82%</span>
+</li>
+<li class="flex justify-between text-sm items-center">
+<span class="text-on-surface-variant">Regulador de pH-</span>
+<span class="font-bold text-error">12%</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack Section: Glassmorphism Bento -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-5xl font-extrabold tracking-tight mb-6">Arquitetura de Inteligência</h2>
+<p class="max-w-2xl mx-auto text-on-surface-variant body-lg">Nossa base tecnológica é construída para resiliência e escala, garantindo que cada dado coletado seja processado com precisão cirúrgica.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[500px]">
+<!-- Node.js Card -->
+<div class="md:col-span-4 glass-card rounded-[2.5rem] p-10 flex flex-col justify-between border border-white/40 shadow-xl overflow-hidden relative group">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-green-500/10 blur-3xl group-hover:bg-green-500/20 transition-colors"></div>
+<div>
+<span class="material-symbols-outlined text-4xl text-green-700 mb-6 circuit-dot" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h4 class="text-2xl font-bold mb-2">Node.js</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Engine de processamento assíncrono para telemetria em tempo real e baixa latência.</p>
+</div>
+<div class="pt-6 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="text-xs font-bold text-tertiary uppercase tracking-widest">Runtime High-Perf</span>
+<span class="material-symbols-outlined text-tertiary">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Clean Arch Card (Hero of Grid) -->
+<div class="md:col-span-5 bg-secondary text-on-secondary rounded-[2.5rem] p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+<div class="absolute bottom-0 right-0 opacity-10">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'wght' 100;">architecture</span>
+</div>
+<div>
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6 circuit-dot">architecture</span>
+<h4 class="text-3xl font-bold mb-4">Clean Architecture</h4>
+<p class="text-secondary-fixed opacity-80 body-lg">Independência de frameworks e testabilidade máxima. Um core de negócio blindado e evolutivo.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest">Domain Driven</span>
+<span class="px-3 py-1 bg-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest">Solid</span>
+</div>
+</div>
+<!-- MongoDB Card -->
+<div class="md:col-span-3 glass-card rounded-[2.5rem] p-10 flex flex-col justify-between border border-white/40 shadow-xl relative group">
+<div class="absolute top-0 right-0 p-8">
+<span class="text-tertiary font-mono text-xl">{}</span>
+</div>
+<div>
+<span class="material-symbols-outlined text-4xl text-green-800 mb-6 circuit-dot">database</span>
+<h4 class="text-2xl font-bold mb-2">MongoDB</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Persistência documental flexível para o crescimento orgânico dos seus dados.</p>
+</div>
+<div class="pt-6">
+<div class="h-2 w-full bg-surface-container-low rounded-full">
+<div class="h-full w-full bg-gradient-to-r from-green-700 to-green-500 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-32 px-8">
+<div class="max-w-5xl mx-auto bg-primary rounded-[3rem] p-12 md:p-20 text-center text-on-primary shadow-2xl shadow-primary/30 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-50"></div>
+<div class="relative z-10">
+<h2 class="text-5xl md:text-6xl font-black tracking-tighter mb-8">Comece sua jornada botânica hoje.</h2>
+<p class="text-xl text-primary-fixed-dim opacity-90 mb-12 max-w-2xl mx-auto">Cultive com inteligência. Gerencie com precisão. Colha resultados excepcionais.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="px-10 py-5 rounded-full bg-white text-primary text-lg font-bold hover:scale-105 transition-transform shadow-xl">Criar Minha Conta</button>
+<button class="px-10 py-5 rounded-full border-2 border-white/30 text-white text-lg font-bold hover:bg-white/10 transition-all">Ver Demonstração</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full py-12 px-8 border-t border-slate-200/15 dark:border-slate-800/15">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto font-manrope text-sm tracking-wide">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">55devs</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400">© 2026 Garden Notes. Crafted by 55devs.</p>
+</div>
+<div class="flex flex-wrap md:justify-end gap-x-8 gap-y-4">
+<a class="text-green-700 dark:text-green-400 underline decoration-2 underline-offset-4 hover:text-green-600 dark:hover:text-green-300 transition-all" href="#">The Arboretum</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-300 transition-all hover:translate-y-[-1px]" href="#">Tech Stack</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-300 transition-all hover:translate-y-[-1px]" href="#">Security</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-300 transition-all hover:translate-y-[-1px]" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+</body></html>
